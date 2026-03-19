@@ -6,6 +6,7 @@ import { Diagnostic, DiagnosticSeverity } from 'vscode-languageserver-types'
 
 import { parseGherkinDocument } from '../gherkin/parseGherkinDocument.js'
 import { CONTAINS_PARAMETERS, diagnosticCodeUndefinedStep } from './constants.js'
+import { getStepTextsToMatch } from './helpers.js'
 
 // https://microsoft.github.io/language-server-protocol/specifications/specification-3-17/#diagnostic
 export function getGherkinDiagnostics(
@@ -82,18 +83,9 @@ function getOutlineStepDiagnostics(
 ): Diagnostic[] {
   // Interpolate steps containing parameters
   if (CONTAINS_PARAMETERS.test(step.text)) {
-    for (const example of examples) {
-      for (const row of example.tableBody) {
-        const stepText = interpolate(
-          step.text,
-          // @ts-ignore Can not be undefined with non-empty table body
-          example.tableHeader.cells,
-          row.cells
-        )
-
-        if (!isUndefined(stepText, expressions)) {
-          return diagnostics
-        }
+    for (const stepText of getStepTextsToMatch(step.text, examples)) {
+      if (!isUndefined(stepText, expressions)) {
+        return diagnostics
       }
     }
   }
@@ -159,22 +151,4 @@ function isUndefined(stepText: string, expressions: readonly Expression[]): bool
     if (expression.match(stepText)) return false
   }
   return true
-}
-
-function interpolate(
-  name: string,
-  variableCells: readonly messages.TableCell[],
-  valueCells: readonly messages.TableCell[]
-): string {
-  variableCells.forEach((variableCell, n) => {
-    const valueCell = valueCells[n]
-    const valuePattern = '<' + variableCell.value + '>'
-    const escapedPattern = valuePattern.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')
-    const regexp = new RegExp(escapedPattern, 'g')
-    // JS Specific - dollar sign needs to be escaped with another dollar sign
-    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace#Specifying_a_string_as_a_parameter
-    const replacement = valueCell.value.replace(new RegExp('\\$', 'g'), '$$$$')
-    name = name.replace(regexp, replacement)
-  })
-  return name
 }

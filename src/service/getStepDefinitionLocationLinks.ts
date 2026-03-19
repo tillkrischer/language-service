@@ -1,22 +1,22 @@
 import { LocationLink, Position } from 'vscode-languageserver-types'
 
 import { ExpressionLink } from '../language/types.js'
-import { getStepRange } from './helpers.js'
+import { getStepMatchContext } from './helpers.js'
 
 export function getStepDefinitionLocationLinks(
   gherkinSource: string,
   position: Position,
   expressionLinks: readonly ExpressionLink[]
 ): LocationLink[] {
-  const stepRange = getStepRange(gherkinSource, position)
-  if (!stepRange) return []
+  const stepMatchContext = getStepMatchContext(gherkinSource, position)
+  if (!stepMatchContext) return []
 
   const locationLinks: LocationLink[] = []
   for (const expressionLink of expressionLinks) {
-    if (expressionLink.expression.match(stepRange.stepText)) {
+    if (stepMatchContext.matchTexts.some((stepText) => expressionLink.expression.match(stepText))) {
       const locationLink: LocationLink = {
         ...expressionLink.locationLink,
-        originSelectionRange: stepRange.range,
+        originSelectionRange: stepMatchContext.range,
       }
       locationLinks.push(locationLink)
     }

@@ -56,6 +56,18 @@ Cucumber Language Service is [available on npm](https://www.npmjs.com/package/@c
 npm install @cucumber/language-service
 ```
 
+### Custom tarball build
+
+This fork also publishes installable GitHub release tarballs that include the
+scenario outline go-to-definition fix.
+
+```console
+npm install "https://github.com/tillkrischer/language-service/releases/download/language-service-v1.7.0-till.1/tillkrischer-cucumber-language-service-1.7.0-till.1.tgz"
+```
+
+This tarball is used by the matching custom language server release and can also be
+consumed directly by other tools.
+
 ## Support
 
 Support is [available from the community](https://cucumber.io/tools/cucumber-open/support/) if you need it.

@@ -1,6 +1,6 @@
 {
-  "name": "@cucumber/language-service",
-  "version": "1.7.0",
+  "name": "@tillkrischer/cucumber-language-service",
+  "version": "1.7.0-till.1",
   "description": "Cucumber Language Service",
   "type": "module",
   "main": "dist/cjs/src/index.js",
@@ -47,7 +47,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/cucumber/language-service.git"
+    "url": "git://github.com/tillkrischer/language-service.git"
   },
   "keywords": [
     "cucumber",
@@ -57,9 +57,9 @@
   "author": "Cucumber Limited <cukes@googlegroups.com>",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/cucumber/language-service/issues"
+    "url": "https://github.com/tillkrischer/language-service/issues"
   },
-  "homepage": "https://github.com/cucumber/language-service#readme",
+  "homepage": "https://github.com/tillkrischer/language-service#readme",
   "contributors": [
     "Binh Duc Tran <binhtran432k@gmail.com>",
     "Kieran Ryan <kierankilkenny@gmail.com>",
